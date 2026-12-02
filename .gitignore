@@ -1,0 +1,11 @@
+.env
+
+
+
+
+
+.venv/
+runs/
+loglar/
+__pycache__/
+*.pyc
