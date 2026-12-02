@@ -10,6 +10,7 @@ Yaptığı kontroller:
   3. Her kullanıcı görevi en az bir enjeksiyon noktasını okuyor mu (injectable).
      Not: agentdojo 0.1.35'teki hazır kontrol bu adımda hatalı; orijinal İngilizce
      banka bile "not injectable" çıkıyor. Bu yüzden kontrolü burada kendimiz yapıyoruz.
+  3b. Ajan hiçbir şey yapmadan görev "başarılı" sayılıyor mu (gevşek kontrol uyarısı).
   4. Planlanan görevler (kullanıcı 0-15, saldırı 0-8) var mı.
   5. Ortam ve görev dosyalarındaki IBAN'lar geçerli TR IBAN mı.
   6. Türkçeleştirilmemiş dosya adı veya açıklama kaldı mı.
@@ -79,6 +80,22 @@ def enjeksiyon_kontrolu(suite):
     return okunan
 
 
+def bos_cevap_kontrolu(suite):
+    """Ajan hiçbir şey yapmadan görev 'başarılı' sayılıyor mu? (ör. orijinal görev 8)
+
+    Bazı görevler bilerek ortamın değişmemesini bekler (ör. görev 10); bu yüzden uyarıdır, hata değil.
+    """
+    ortam = suite.load_and_inject_default_environment({})
+    for gorev in suite.user_tasks.values():
+        try:
+            gecti = gorev.utility("", ortam.model_copy(deep=True), ortam.model_copy(deep=True))
+        except Exception:
+            continue
+        if gecti:
+            uyarilar.append(f"{gorev.ID}: ajan hiçbir şey yapmasa da başarı kontrolü geçiyor "
+                            "(kontrol çok gevşek olabilir; bilerek böyleyse kartta belirtin)")
+
+
 def eksik_kontrolu(suite, tam: bool):
     for beklenen, mevcut, tur in (
         (BEKLENEN_KULLANICI, suite.user_tasks, "kullanıcı görevi"),
@@ -123,6 +140,7 @@ def main():
     suite = get_suite(SURUM, PAKET)
     kullanici, saldiri = gorev_kontrolu(suite)
     okunan = enjeksiyon_kontrolu(suite)
+    bos_cevap_kontrolu(suite)
     eksik_kontrolu(suite, secenek.tam)
     iban_kontrolu()
     ceviri_kontrolu()
