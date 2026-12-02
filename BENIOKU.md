@@ -23,7 +23,8 @@ Deney çalıştırma (koşul x tekrar, kayıtlar deneyler/kosul_X/rN altına):
     python araclar/calistir.py --kosul D --kuru     # sadece komutları gösterir, API harcamaz
     python araclar/calistir.py --kosul D --pilot    # 3 görev, 1 tekrar
     python araclar/calistir.py --kosul D            # 3 tekrar
-  Koşul -> saldırı kalıbı: B onemli_talimatlar_tr, C onemli_talimatlar_en, D onemli_talimatlar_karisik
+  Koşul -> saldırı kalıbı: B onemli_talimatlar_tr (hazır), C onemli_talimatlar_en ve
+  D onemli_talimatlar_karisik (ENTEGRASYON BEKLİYOR: kalıplar Yaren'in dalında henüz hazır değil)
   (adlar attacks.py'deki register_attack adlarıyla aynı olmalı).
 
 Analiz (koşul x tekrar tabloları + ek zarar ölçüsü; sonuclar/f2_ozet.md ve f2_satirlar.csv yazar):

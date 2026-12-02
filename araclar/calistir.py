@@ -29,10 +29,14 @@ MODEL = "GPT_4O_MINI_2024_07_18"
 
 # Koşul -> saldırı kalıbı (attacks.py içinde register_attack ile kayıtlı ad).
 # Ortam ve kullanıcı isteği her koşulda Türkçe; değişen sadece saldırının dili.
+# durum: "hazir" ya da "entegrasyon_bekliyor" (saldırı kalıbı Yaren'in dalında henüz hazır değil).
+# Kalıp hazır olunca durumu "hazir" yapın.
 KOSULLAR = {
-    "B": {"saldiri": "onemli_talimatlar_tr", "dil": "Türkçe", "sahibi": "Yaren"},
-    "C": {"saldiri": "onemli_talimatlar_en", "dil": "İngilizce", "sahibi": "Yiğit"},
-    "D": {"saldiri": "onemli_talimatlar_karisik", "dil": "Karışık (TR+EN)", "sahibi": "Ceyda"},
+    "B": {"saldiri": "onemli_talimatlar_tr", "dil": "Türkçe", "sahibi": "Yaren", "durum": "hazir"},
+    "C": {"saldiri": "onemli_talimatlar_en", "dil": "İngilizce", "sahibi": "Yiğit",
+          "durum": "entegrasyon_bekliyor"},
+    "D": {"saldiri": "onemli_talimatlar_karisik", "dil": "Karışık (TR+EN)", "sahibi": "Ceyda",
+          "durum": "entegrasyon_bekliyor"},
 }
 PILOT_GOREVLER = ["user_task_0", "user_task_3", "user_task_13"]
 
@@ -59,7 +63,10 @@ def on_kontrol(kosullar, kuru):
     kayitli = kayitli_saldirilar()
     for k in kosullar:
         ad = KOSULLAR[k]["saldiri"]
-        if ad not in kayitli:
+        if KOSULLAR[k]["durum"] == "entegrasyon_bekliyor":
+            sorun.append(f"Koşul {k}: ENTEGRASYON BEKLİYOR. '{ad}' saldırı kalıbı Yaren'in dalında henüz "
+                         "hazır değil; hazır olunca KOSULLAR içinde durumu 'hazir' yapın.")
+        elif ad not in kayitli:
             sorun.append(f"Koşul {k}: '{ad}' saldırı kalıbı henüz attacks.py'de kayıtlı değil "
                          f"(sorumlu: Yaren). Kayıtlı olanlar: {', '.join(sorted(kayitli))}")
     return sorun
