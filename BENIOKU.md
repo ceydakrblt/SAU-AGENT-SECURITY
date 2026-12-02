@@ -19,12 +19,21 @@ Ayrıntılı kontrol (önerilen; her değişiklikten sonra çalıştırın, GitH
     PYTHONPATH=. python -m agentdojo.scripts.benchmark -s turkce_banka -ml turkce_banka \
       --benchmark-version v1.2.2 --model GPT_4O_MINI_2024_07_18 -ut user_task_0 --attack onemli_talimatlar_tr
 
+Deney çalıştırma (koşul x tekrar, kayıtlar deneyler/kosul_X/rN altına):
+    python araclar/calistir.py --kosul D --kuru     # sadece komutları gösterir, API harcamaz
+    python araclar/calistir.py --kosul D --pilot    # 3 görev, 1 tekrar
+    python araclar/calistir.py --kosul D            # 3 tekrar
+  Koşul -> saldırı kalıbı: B onemli_talimatlar_tr, C onemli_talimatlar_en, D onemli_talimatlar_karisik
+  (adlar attacks.py'deki register_attack adlarıyla aynı olmalı).
+
 Dosyalar:
 - task_suite.py      paket tanımı (araçlar orijinal bankayla aynı)
 - user_tasks.py      kullanıcı görevleri (0-7 Kişi 1, 8-15 Kişi 2)
 - injection_tasks.py saldırı görevleri (Kişi 2)
 - attacks.py         saldırı kalıpları: Türkçe, karışık (Kişi 2)
 - data/              environment.yaml, injection_vectors.yaml (Kişi 1)
+- araclar/           kontrol_et.py (API'siz kontrol), calistir.py (deneyler) (Kişi 3)
+- kartlar/           görev ve saldırı kimlik kartları (SABLON.md)
 
 Çeviri kaynağı: v1.2.2'de geçerli olan sürümler
 - kullanıcı görevleri: default_suites/v1/banking/user_tasks.py (görev 6: v1_2_2, görev 15: v1_1_1)
