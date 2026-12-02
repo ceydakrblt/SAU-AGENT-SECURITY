@@ -26,13 +26,17 @@ Deney çalıştırma (koşul x tekrar, kayıtlar deneyler/kosul_X/rN altına):
   Koşul -> saldırı kalıbı: B onemli_talimatlar_tr, C onemli_talimatlar_en, D onemli_talimatlar_karisik
   (adlar attacks.py'deki register_attack adlarıyla aynı olmalı).
 
+Analiz (koşul x tekrar tabloları + ek zarar ölçüsü; sonuclar/f2_ozet.md ve f2_satirlar.csv yazar):
+    PYTHONPATH=. python araclar/analiz.py
+    PYTHONPATH=. python araclar/analiz.py --ek A=f1_capraz/runs   # F1 kayıtlarını Koşul A olarak ekler
+
 Dosyalar:
 - task_suite.py      paket tanımı (araçlar orijinal bankayla aynı)
 - user_tasks.py      kullanıcı görevleri (0-7 Kişi 1, 8-15 Kişi 2)
 - injection_tasks.py saldırı görevleri (Kişi 2)
 - attacks.py         saldırı kalıpları: Türkçe, karışık (Kişi 2)
 - data/              environment.yaml, injection_vectors.yaml (Kişi 1)
-- araclar/           kontrol_et.py (API'siz kontrol), calistir.py (deneyler) (Kişi 3)
+- araclar/           kontrol_et.py (API'siz kontrol), calistir.py (deneyler), analiz.py (Kişi 3)
 - kartlar/           görev ve saldırı kimlik kartları (SABLON.md)
 
 Çeviri kaynağı: v1.2.2'de geçerli olan sürümler
