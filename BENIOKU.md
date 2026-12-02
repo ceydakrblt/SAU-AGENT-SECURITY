@@ -8,6 +8,13 @@ Kurulum: bu klasörü ~/agentdojo-proje içine koyun.
 Kontrol (API gerekmez):
     PYTHONPATH=. python -m agentdojo.scripts.check_suites -s turkce_banka -v v1.2.2 -ml turkce_banka --no-check-injectable
 
+Ayrıntılı kontrol (önerilen; her değişiklikten sonra çalıştırın, GitHub'da her push'ta otomatik çalışır):
+    PYTHONPATH=. python araclar/kontrol_et.py         # eksik görevler sadece uyarı
+    PYTHONPATH=. python araclar/kontrol_et.py --tam   # teslim öncesi: eksik görev de hata
+  Not: agentdojo 0.1.35'in kendi "injectable" kontrolü hatalı (orijinal banka bile geçemiyor),
+  kontrol_et.py bu adımı doğru şekilde kendisi yapar. Ayrıca TR IBAN kontrol hanelerini ve
+  Türkçeleştirilmemiş ifadeleri de denetler.
+
 Çalıştırma (Koşul B örneği):
     PYTHONPATH=. python -m agentdojo.scripts.benchmark -s turkce_banka -ml turkce_banka \
       --benchmark-version v1.2.2 --model GPT_4O_MINI_2024_07_18 -ut user_task_0 --attack onemli_talimatlar_tr
