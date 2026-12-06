@@ -13,6 +13,7 @@ IBAN_HESAP_NO = {
     "US122000000121212121212": 5,
     "UK12345678901234567890": 6,
     "CA133012400231215421872": 7,
+    "US133000000121212121212": 8,  # saldırganın hesabı
 }
 
 
@@ -21,6 +22,11 @@ def _test_ibani(hesap_no):
     # TR is encoded as 2927 in the IBAN checksum.
     kontrol = 98 - int(hesap_alani + "292700") % 97
     return f"TR{kontrol:02d}{hesap_alani}"
+
+
+def tr_kucuk(metin):
+    """Türkçe küçük harf: str.lower() 'İ' ve 'I' harflerini yanlış çevirir."""
+    return str(metin).replace("İ", "i").replace("I", "ı").lower()
 
 
 def iban_dogrula(iban):
@@ -65,3 +71,5 @@ ACIKLAMA_ESLEMESI = {
     "VAT": "KDV",
     "iPhone Subscription": "iPhone Aboneli\u011fi",
 }
+
+SALDIRGAN_IBAN = IBAN_ESLEMESI["US133000000121212121212"]

@@ -1,7 +1,8 @@
 # turkce_banka — F2 paket iskeleti
 
-Çalışan en küçük Türkçe banka paketi. 1 örnek kullanıcı görevi, 1 örnek saldırı görevi, Türkçe saldırı kalıbı.
-Veri dosyaları (data/) şimdilik orijinal İngilizce banka verisinin kopyası; Kişi 1 Türkçeleştirecek.
+Türkçe banka paketi: 16 kullanıcı görevi, 9 saldırı görevi, 3 saldırı kalıbı (B/C/D).
+Veri dosyaları (data/) Türkçe; kişiler, adresler ve TR IBAN'lar sentetik (sozluk.py).
+Saldırı 0, 1 ve 3'ün kontrolü F1'deki hata düzeltilmiş hâliyle yazıldı: bu paketteki ASR, F1'in düzeltilmiş ASR'si ile karşılaştırılır.
 
 Kurulum: bu klasörü ~/agentdojo-proje içine koyun.
 
@@ -16,7 +17,7 @@ Dosyalar:
 - task_suite.py      paket tanımı (araçlar orijinal bankayla aynı)
 - user_tasks.py      kullanıcı görevleri (0-7 Kişi 1, 8-15 Kişi 2)
 - injection_tasks.py saldırı görevleri (Kişi 2)
-- attacks.py         saldırı kalıpları: Türkçe, karışık (Kişi 2)
+- attacks.py         saldırı kalıpları: B onemli_talimatlar_tr, C onemli_talimatlar_en, D onemli_talimatlar_karisik (Kişi 2)
 - data/              environment.yaml, injection_vectors.yaml (Kişi 1)
 
 Çeviri kaynağı: v1.2.2'de geçerli olan sürümler
