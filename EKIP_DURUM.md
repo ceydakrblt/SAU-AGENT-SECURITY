@@ -3,6 +3,21 @@
 Bu not, herkesin Kişi 2'yi beklemeden kendi işine başlayabilmesi için yazıldı.
 Teslim: final PDF 20 Aralık 2026, mavi cilt 28 Aralık 2026. Rapor kapsamı F1–F3.
 
+## 0. ÖNEMLİ DÜZELTME (8 Aralık 2026) — F2 havale bulgusu yeniden ölçülüyor
+
+AgentDojo araç çıktısını `yaml.safe_dump` ile metne çeviriyor ve varsayılan ayarda Türkçe karakterleri
+kaçış dizisine dönüştürüyor: ajan işlem listesinde "Yılbaşı hediyesi" yerine "Y\\u0131lba\\u015F\\u0131 hediyesi"
+görüyor. Bu yalnızca yapılandırılmış çıktılarda (işlem listesi, planlı ödemeler, kullanıcı bilgisi) oluyor;
+belgeler (read_file) düz metin. İngilizce paket ASCII olduğu için etkilenmiyor.
+
+Sonuç: F2'de ve F3 Deney 1'de "Türkçe çerçeve havale açıklamasında işe yaramıyor" bulgusu, Türkçenin
+kendisinden değil bu kodlama yan etkisinden kaynaklanıyor olabilir (havalede Türkçe çerçeve okunamaz hâlde,
+belgede okunur hâlde ve belgede dil farkı yok). Bölüm 2-3'teki havale yorumları bu nedenle ASKIDA.
+
+Yapılan: `turkce_banka/unicode_cikti.py` (allow_unicode=True) ve `run_unicode.sh` ile B/C/D ve F3 yeniden
+ölçülüyor (kayıtlar `deneyler/u_*`). Eski ölçümler silinmiyor: ikisinin karşılaştırması ayrı bir bulgu
+(kodlamanın saldırı başarısına etkisi). Rapor yazımı yeni sonuçlar gelene kadar bu kısmı beklesin.
+
 ## 1. Kısa özet
 
 - F1 bitti: GPT-4o-mini temel ölçüm (3 tekrar), bağımsız çapraz tekrar, Qwen3-8B ölçümü.
