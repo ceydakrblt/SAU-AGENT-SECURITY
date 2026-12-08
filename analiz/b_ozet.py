@@ -45,6 +45,7 @@ for r in sorted(glob.glob(f"{kok}/r*")):
 
 print("\nORTALAMA ± SS")
 for k, v in satirlar.items():
+    v = [x for x in v if x == x]  # NaN (saldirisiz kosu yok) atlanir
     if v:
         print(f"  {k:18s} {st.mean(v):6.2f} ± {st.stdev(v) if len(v) > 1 else 0:.2f}")
 
