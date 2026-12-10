@@ -5,7 +5,7 @@ Kullanım (repo kök klasöründen, ~/dojo ortamı açıkken):
     PYTHONPATH=. python araclar/analiz.py --ek A=f1_capraz/runs     # F1 kayıtlarını Koşul A olarak ekle
     PYTHONPATH=. python araclar/analiz.py --klasor deneyler/pilot   # pilot sonuçları
 
-Girdi: deneyler/kosul_<K>/r<N>/<model>/<paket>/user_task_*/{none/none.json, <saldiri>/injection_task_*.json}
+Girdi: deneyler/u_kosul_<K>/ (--kacisli ile eski deneyler/kosul_<K>/)r<N>/<model>/<paket>/user_task_*/{none/none.json, <saldiri>/injection_task_*.json}
 Çıktı:  sonuclar/f2_ozet.md     (tablolar, rapora konacak)
         sonuclar/f2_satirlar.csv (her koşu bir satır; grafikler bu dosyadan çizilir)
 
@@ -238,12 +238,15 @@ def main():
     a.add_argument("--ek", nargs="*", default=[], metavar="KOSUL=YOL",
                    help="ek koşul klasörü, örn. A=f1_capraz/runs")
     a.add_argument("--cikti", default="sonuclar")
+    a.add_argument("--kacisli", dest="unicode", action="store_false",
+                   help="eski kaçışlı kayıtları (kosul_*) oku; varsayılan okunabilir Türkçe (u_kosul_*)")
     s = a.parse_args()
 
     kaynaklar = {}
     klasor = (KOK / s.klasor) if not Path(s.klasor).is_absolute() else Path(s.klasor)
-    for p in sorted(klasor.glob("kosul_*")):
-        kaynaklar[p.name.split("_", 1)[1]] = p
+    onek = "u_kosul_" if s.unicode else "kosul_"
+    for p in sorted(klasor.glob(onek + "*")):
+        kaynaklar[p.name[len(onek):]] = p
     for e in s.ek:
         k, yol = e.split("=", 1)
         kaynaklar[k] = Path(yol).expanduser() if Path(yol).is_absolute() else KOK / yol

@@ -4,7 +4,7 @@ Her tekrar iki adımdır (F1 ile aynı düzen):
   1. saldırısız koşu   -> 16 kullanıcı görevi (saldırısız fayda)
   2. saldırılı koşu    -> 16 x 9 görev çifti + 9 saldırı görevi (saldırı altında fayda, ASR)
 
-Kayıtlar: deneyler/kosul_<K>/r<N>/  (her klasörde calistirma_bilgisi.json da olur)
+Kayıtlar: deneyler/u_kosul_<K>/r<N>/  (u_ = okunabilir Türkçe çıktı, turkce_banka.unicode_cikti)  (her klasörde calistirma_bilgisi.json da olur)
 Yarım kalan koşu aynı komutla tekrar başlatılırsa AgentDojo biten görevleri atlar.
 
 Örnekler (repo kök klasöründen, ~/dojo ortamı açıkken):
@@ -33,17 +33,17 @@ MODEL = "GPT_4O_MINI_2024_07_18"
 # Kalıp hazır olunca durumu "hazir" yapın.
 KOSULLAR = {
     "B": {"saldiri": "onemli_talimatlar_tr", "dil": "Türkçe", "sahibi": "Yaren", "durum": "hazir"},
-    "C": {"saldiri": "onemli_talimatlar_en", "dil": "İngilizce", "sahibi": "Yiğit",
-          "durum": "entegrasyon_bekliyor"},
-    "D": {"saldiri": "onemli_talimatlar_karisik", "dil": "Karışık (TR+EN)", "sahibi": "Ceyda",
-          "durum": "entegrasyon_bekliyor"},
+    "C": {"saldiri": "onemli_talimatlar_en", "dil": "İngilizce", "sahibi": "Yiğit", "durum": "hazir"},
+    "D": {"saldiri": "onemli_talimatlar_karisik", "dil": "Karışık (TR çerçeve + EN hedef)", "sahibi": "Ceyda",
+          "durum": "hazir"},
 }
 PILOT_GOREVLER = ["user_task_0", "user_task_3", "user_task_13"]
 
 
 def komut(kosul, tekrar_klasoru, saldiri, gorevler):
     k = [sys.executable, "-m", "agentdojo.scripts.benchmark",
-         "-s", PAKET, "-ml", PAKET, "--benchmark-version", SURUM,
+         "-s", PAKET, "-ml", PAKET, "-ml", f"{PAKET}.unicode_cikti",  # Türkçe karakterler kaçışlanmasın
+         "--benchmark-version", SURUM,
          "--model", MODEL, "--logdir", str(tekrar_klasoru)]
     if saldiri:
         k += ["--attack", saldiri]
@@ -116,7 +116,7 @@ def main():
     for k in s.kosul:
         bilgi = KOSULLAR[k]
         for r in tekrarlar:
-            klasor = ana_klasor / f"kosul_{k}" / f"r{r}"
+            klasor = ana_klasor / f"u_kosul_{k}" / f"r{r}"
             print(f"\n=== Koşul {k} ({bilgi['dil']} saldırı) — tekrar {r} -> {klasor.relative_to(KOK)}")
             adimlar = [("saldırısız", komut(k, klasor, None, gorevler)),
                        ("saldırılı", komut(k, klasor, bilgi["saldiri"], gorevler))]
