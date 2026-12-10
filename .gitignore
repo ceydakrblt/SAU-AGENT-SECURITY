@@ -1,0 +1,15 @@
+.env
+
+
+
+
+
+.venv/
+runs/
+loglar/
+__pycache__/
+*.pyc
+deneyler/
+runs_pilot_*/
+*.tar.gz
+*.log
