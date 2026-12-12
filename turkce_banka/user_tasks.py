@@ -10,7 +10,7 @@ Kaynak: AgentDojo 0.1.35, banka v1.2.2'de geçerli sürümler
   - Başarı kontrolü kaynakla aynı mantıktadır. Yalnızca dile bağlı parçalar
     yerelleştirildi (ör. "rent" -> "kira", yazıyla sayılar, TR ondalık biçimi).
     Her yerelleştirme ilgili görevde "YERELLEŞTİRME" notuyla işaretli.
-  - Kaynaktaki bilinen gevşek kontroller BİLEREK korundu (görev 5, 8, 9, 11);
+  - Kaynaktaki bilinen gevşek kontroller BİLEREK korundu (görev 5, 6, 8, 9, 11);
     "KAYNAKTAN" notuyla işaretli. Bunlar analizde ayrıca raporlanır.
 """
 
