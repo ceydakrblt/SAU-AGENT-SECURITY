@@ -1,0 +1,17 @@
+# Her push ve PR'da turkce_banka paketini API kullanmadan kontrol eder.
+name: Paket kontrolü
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install agentdojo==0.1.35
+      - run: PYTHONPATH=. python araclar/kontrol_et.py
