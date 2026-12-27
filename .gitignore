@@ -13,3 +13,7 @@ deneyler/
 runs_pilot_*/
 *.tar.gz
 *.log
+
+# arayüz veritabanı (araclar/db_aktar.py üretir)
+*.db
+*.db.yeni

@@ -1,0 +1,85 @@
+Run started:2026-12-27 14:13:55.291705+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: araclar/calistir.py:20:0
+19	import os
+20	import subprocess
+21	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: araclar/calistir.py:59:12
+58	        sorun.append("OPENAI_API_KEY tanımlı değil (source ~/.bashrc).")
+59	    sonuc = subprocess.run([sys.executable, str(KOK / "araclar" / "kontrol_et.py")],
+60	                           cwd=KOK, env=ortam(), capture_output=True, text=True)
+61	    if sonuc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: araclar/calistir.py:90:15
+89	    try:
+90	        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=KOK,
+91	                              capture_output=True, text=True).stdout.strip()
+92	    except OSError:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: araclar/calistir.py:90:15
+89	    try:
+90	        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=KOK,
+91	                              capture_output=True, text=True).stdout.strip()
+92	    except OSError:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: araclar/calistir.py:134:24
+133	                }, ensure_ascii=False, indent=2), encoding="utf-8")
+134	                sonuc = subprocess.run(c, cwd=KOK, env=ortam())
+135	                if sonuc.returncode != 0:
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: araclar/kontrol_et.py:92:8
+91	            gecti = gorev.utility("", ortam.model_copy(deep=True), ortam.model_copy(deep=True))
+92	        except Exception:
+93	            continue
+94	        if gecti:
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1665
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 6
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 6
+Files skipped (0):
